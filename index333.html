@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Great Emmy Designs - Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+   
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Great Emmy Designs</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <img src="pro 2.jpg" alt="Profile Picture" />
+        <h1>UI/UX Designer</h1>
+        <b><p>classic ui/ux designs for your website at affordable rate.</p></b>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="divider"></div>
+        <p>
+            I’m Egunlae Emmanuel oluwafemi — widely known as
+            <strong>Great Emmy</strong> — a UI/UX designer and frontend developer dedicated to creating digital products
+            that are clean, intuitive, and visually refined. My work is driven by a strong focus on user experience,
+            clarity, and modern design principles
+        </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="divider"></div>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="alvaro-reyes-KxVlKiqQObU-unsplash (1).jpg" alt="" />
+                <h3>Mobile App UI</h3>
+            </div>
+
+            <div class="project-card">
+                <img src="istockphoto-2210884548-612x612.jpg" alt="" />
+                <h3>Website Redesign</h3>
+            </div>
+
+            <div class="project-card">
+                <img src="amelie-mourichon-wusOJ-2uY6w-unsplash.jpg" alt="" />
+                <h3>Dashboard Concept</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <div class="divider"></div>
+
+        <img src="amelie-mourichon-wusOJ-2uY6w-unsplash.jpg" alt="" />
+        <img src="alvaro-reyes-KxVlKiqQObU-unsplash (1).jpg" alt="" />
+        <img src="daniel-korpai-mxPiMiz7KCo-unsplash.jpg" alt="" />
+        <img src="faizur-rehman-JpPBhhLFRRc-unsplash.jpg" alt="" />
+        <img src="faizur-rehman-yapBRdPWxik-unsplash.jpg" alt="" />
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="divider"></div> hbb
+
+        <form id="contactForm" style="max-width: 500px; margin: auto; text-align: left;">
+            <label for="name">Name:</label><br />
+            <input type="text" id="name" name="name" placeholder="Your full name" required style="width: 100%; padding: 8px; margin-bottom: 12px;" /><br />
+
+            <label for="email">Email:</label><br />
+            <input type="email" id="email" name="email" placeholder="Your email address" required style="width: 100%; padding: 8px; margin-bottom: 12px;" /><br />
+
+            <label for="message">Message:</label><br />
+            <textarea id="message" name="message" rows="4" placeholder="Your message here..." required style="width: 100%; padding: 8px; margin-bottom: 12px;"></textarea
+            ><br />
+
+            <button type="submit" style="background: var(--blue); color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;">Send Message</button>
+        </form>
+
+        <p id="formResponse" style="text-align: center; margin-top: 12px; color: green;"></p>
+
+        <p>Or contact me directly:</p>
+        <p>Phone: <strong>+234 806 749 8145</strong></p>
+
+        <a class="whatsapp-btn" target="_blank" href="https://wa.me/qr/GZGUVQULWIHII1">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+
+        <a class="facebook-btn" target="_blank" href="https://www.facebook.com/share/15PhdLWYzL3/">
+            <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <a href="#home" id="topBtn"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- FOOTER -->
+    <footer>© 2025 Great Emmy Designs — All Rights Reserved</footer>
+
+    <script>
+        /* PRELOADER */
+        window.onload = function () {
+            document.getElementById("preloader").style.display = "none";
+        };
+
+        /* BACK TO TOP */
+        window.onscroll = function () {
+            let btn = document.getElementById("topBtn");
+            if (window.scrollY > 400) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        // Contact form submission
+        document.getElementById("contactForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formResponse = document.getElementById("formResponse");
+            formResponse.style.color = "green";
+            formResponse.textContent = "Sending...";
+
+            const formData = {
+                name: this.name.value.trim(),
+                email: this.email.value.trim(),
+                message: this.message.value.trim(),
+            };
+
+            // Basic validation
+            if (!formData.name || !formData.email || !formData.message) {
+                formResponse.style.color = "red";
+                formResponse.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData),
+                })
+                if (response.ok) {
+                    formResponse.textContent = "Thank you for your message! I will get back to you soon.";
+                    this.reset();
+                } else {
+                    throw new Error("Failed to send message.");
+                }
+            } catch (error) {
+                formResponse.style.color = "red";
+                formResponse.textContent = "Oops! Something went wrong. TRY AGAIN";
+            }
+        });
+    </script>
+</body>
+</html>
